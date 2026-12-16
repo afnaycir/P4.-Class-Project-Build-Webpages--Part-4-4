@@ -1,4 +1,5 @@
-/* DEVELOPER: Amin Nayci, IS117-xxx, Fall 2026 */
+
+/* DEVELOPER: Amin Naycir, IS117-003, Fall 2026 */
 
 /* General Styling */
 
@@ -59,6 +60,108 @@ img {
     height: auto;
 }
 
+
+/* About Me Floating Layout */
+
+.about-content {
+    padding-top: 15px !important;
+}
+
+.about-item {
+    display: flow-root;
+    margin-bottom: 30px;
+}
+
+.about-item h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.about-item p {
+    text-align: left;
+    line-height: 1.7;
+}
+
+/* Float images */
+
+.about-item .float-left {
+    float: left;
+    width: 38%;
+    margin: 0 20px 15px 0;
+}
+
+.about-item .float-right {
+    float: right;
+    width: 38%;
+    margin: 0 0 15px 20px;
+}
+
+.about-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+
+    .about-item .float-left,
+    .about-item .float-right {
+        float: none;
+        width: 100%;
+        margin: 0 auto 15px;
+    }
+
+    .about-item img {
+        max-width: 400px;
+        display: block;
+        margin: auto;
+    }
+
+    .about-item p {
+        text-align: left;
+    }
+
+    .about-item {
+        margin-bottom: 25px;
+    }
+}
+
+/* Floating Layout Elements */
+
+/* Sections contain their floated content */
+section {
+    overflow: auto;
+}
+
+/* Divisions can float left or right */
+.float-left {
+    float: left;
+    margin: 0 20px 15px 0;
+}
+
+.float-right {
+    float: right;
+    margin: 0 0 15px 20px;
+}
+
+/* Aside floats to the right */
+aside {
+    float: right;
+    width: 30%;
+    margin: 0 0 20px 20px;
+}
+
+/* Clear floated elements */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
 /* Forms */
 
 form {
@@ -94,5 +197,14 @@ h3 {
 
     .card {
         margin-bottom: 20px;
+    }
+
+    /* Remove floats on smaller screens */
+    aside,
+    .float-left,
+    .float-right {
+        float: none;
+        width: 100%;
+        margin: 0 0 15px 0;
     }
 }
